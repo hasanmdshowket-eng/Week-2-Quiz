@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C1 Advanced · Inference & Phrasal Verbs · 40 MCQ Quiz</title>
+    <style>
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+            color: #1a2a3a;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            padding: 30px;
+        }
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+            margin: 0 0 5px;
+            color: #1a2a3a;
+            border-bottom: 3px solid #ff6b6b;
+            padding-bottom: 15px;
+        }
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            color: #4a5568;
+            margin-bottom: 25px;
+        }
+        .timer-box {
+            background: #1a2a3a;
+            color: white;
+            font-size: 2.2rem;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            margin: 0 auto 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .progress {
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        .part-heading {
+            background: #eef2ff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin: 30px 0 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-left: 8px solid #ff6b6b;
+        }
+        .question-block {
+            margin: 25px 0;
+            padding: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            background: #fefefe;
+            transition: 0.2s;
+        }
+        .question-block:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .q-text {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+        }
+        .options label {
+            display: block;
+            margin: 6px 0;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            transition: background 0.1s;
+        }
+        .options label:hover {
+            background: #f0f4ff;
+        }
+        .hint-btn {
+            background: #ff6b6b;
+            border: none;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 8px;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+        .hint-btn:hover {
+            background: #e55a5a;
+        }
+        .hint-text {
+            display: none;
+            margin-top: 8px;
+            padding: 10px;
+            background: #fff9e6;
+            border-left: 4px solid #f0b429;
+            border-radius: 6px;
+            font-style: italic;
+        }
+        .visual-block {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        .idea-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        .idea-step {
+            background: #1a2a3a;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+        .idea-arrow {
+            font-size: 2rem;
+            color: #ff6b6b;
+        }
+        .bar-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .bar {
+            width: 60px;
+            text-align: center;
+            color: white;
+            font-weight: bold;
+            padding-top: 10px;
+            border-radius: 8px 8px 0 0;
+        }
+        .btn-submit {
+            background: #1a2a3a;
+            border: none;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 16px 40px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: 0.2s;
+        }
+        .btn-submit:hover {
+            background: #ff6b6b;
+        }
+        .report-area {
+            display: none;
+            margin-top: 30px;
+        }
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        .report-table th, .report-table td {
+            border: 1px solid #adb5bd;
+            padding: 8px;
+            font-size: 0.9rem;
+        }
+        .correct-row {
+            background: #d4edda;
+        }
+        .incorrect-row {
+            background: #f8d7da;
+        }
+        .score-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #1a2a3a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin: 10px auto;
+        }
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #6c757d;
+        }
+        @media (max-width: 600px) {
+            .idea-flow { flex-direction: column; }
+            .idea-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🎓 C1 Advanced · Inference & Phrasal Verbs</h1>
+    <div class="subtitle">Week 2 Killer Quiz · 40 MCQs · 25 Minutes</div>
+    <div style="text-align:center;">
+        <div class="timer-box" id="timer">25:00</div>
+    </div>
+    <div class="progress" id="progress">Question 1 of 40</div>
+
+    <!-- Visual: Distractor Types & IDEA Protocol -->
+    <div class="visual-block">
+        <h3 style="margin-top:0;">🧠 Distractor Types at a Glance</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+            <span style="background:#ff6b6b; color:white; padding:6px 14px; border-radius:20px;">🔺 Too extreme</span>
+            <span style="background:#ff6b6b; color:white; padding:6px 14px; border-radius:20px;">🔺 Opposite</span>
+            <span style="background:#f0b429; color:#1a2a3a; padding:6px 14px; border-radius:20px;">🔺 Not mentioned</span>
+            <span style="background:#1a2a3a; color:white; padding:6px 14px; border-radius:20px;">🔺 Scope shift</span>
+            <span style="background:#4a5568; color:white; padding:6px 14px; border-radius:20px;">🔺 Distorted meaning</span>
+            <span style="background:#2c3e50; color:white; padding:6px 14px; border-radius:20px;">🔺 True but not answer</span>
+        </div>
+        <h3 style="margin-top:25px;">⚡ IDEA Protocol</h3>
+        <div class="idea-flow">
+            <div class="idea-step">🔍 Identify</div>
+            <span class="idea-arrow">→</span>
+            <div class="idea-step">📌 Detect</div>
+            <span class="idea-arrow">→</span>
+            <div class="idea-step">🔎 Examine</div>
+            <span class="idea-arrow">→</span>
+            <div class="idea-step">✅ Answer</div>
+        </div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form id="quiz-form">
+        <!-- Part 1: Multiple-Choice Cloze (Phrasal Verbs) Q1-10 -->
+        <div class="part-heading">Part 1 · Multiple‑Choice Cloze (Phrasal Verbs) Q1–10</div>
+        <div id="questions-container"></div>
+
+        <!-- Part 2: Grammar Focus (Separable/Inseparable) Q11-16 -->
+        <div class="part-heading">Part 2 · Grammar Focus (Separable/Inseparable) Q11–16</div>
+        <!-- Part 3: Key Word Transformations Q17-22 -->
+        <div class="part-heading">Part 3 · Key Word Transformations Q17–22</div>
+        <!-- Part 4: Reading Comprehension Q23-32 -->
+        <div class="part-heading">Part 4 · Reading Comprehension Q23–32</div>
+        <div class="visual-block" style="text-align:left; background:white; border:2px solid #1a2a3a;">
+            <strong>📖 Passage:</strong>
+            <p style="font-style:italic;">The rise of intensive “so‑called” fast‑track English programmes has <u>brought about</u> a heated debate among educators. Proponents <u>point out</u> that such courses can rapidly boost confidence and allow learners to <u>draw on</u> limited study time. However, a recent study <u>carried out</u> by Chiang Mai University may <u>bear out</u> sceptics’ concerns. The research <u>sets out</u> to compare fast‑track graduates with those from standard bilingual programmes. The results show that any initial gains in fluency <u>boiled down to</u> memorised chunks rather than genuine communicative ability. Furthermore, 60% of the fast‑track agreements with foreign partners <u>fell through</u> within two years, <u>accounting for</u> the sudden closures of several well‑known language centres. One researcher <u>stands by</u> her claim that these programmes often <u>rule out</u> deep learning, leaving students unable to <u>put forward</u> original ideas in academic settings. She concludes that we should not <u>put off</u> a review of the fast‑track model any longer.</p>
+        </div>
+        <!-- Part 5: Distractor Analysis & Strategy Q33-40 -->
+        <div class="part-heading">Part 5 · Distractor Analysis & Strategy Q33–40</div>
+
+        <button type="button" class="btn-submit" id="submit-quiz">📝 Submit Quiz</button>
+    </form>
+
+    <!-- Report Area (hidden) -->
+    <div class="report-area" id="report-area">
+        <h2 style="text-align:center;">📊 Your Grading Report</h2>
+        <div id="report-content"></div>
+        <button class="btn-submit" id="download-report">📥 Download Report (Word .doc)</button>
+    </div>
+    <footer>🎓 You are a C1 scholar. Precision beats guesswork.</footer>
+</div>
+
+<script>
+    // ---- Complete 40‑Question Bank (all options unique and correct) ----
+    const questions = [
+        // PART 1 (Q1‑10)
+        { part:1, q:"The research team will ______ a series of experiments to test the hypothesis.", opts:["carry out","bring about","set off","fall through"], ans:0, cat:"phrasal-meaning", hint:"Think of the Thai 'ดำเนินการ' – the formal synonym is 'conduct'." },
+        { part:1, q:"The committee decided to ______ the meeting until next Tuesday.", opts:["put forward","put off","put up","put through"], ans:1, cat:"phrasal-meaning", hint:"'เลื่อน' means postpone. Which phrasal verb means to delay?" },
+        { part:1, q:"The evidence seems to ______ the theory that early exposure improves fluency.", opts:["bear out","rule out","boil down to","set out"], ans:0, cat:"phrasal-meaning", hint:"'ยืนยัน' – confirm. Picture a bear confirming something." },
+        { part:1, q:"The sudden withdrawal of funding caused the entire project to ______.", opts:["fall through","carry out","point out","draw on"], ans:0, cat:"phrasal-meaning", hint:"'ล้มเหลวอย่างไม่คาดคิด' – the deal failed unexpectedly." },
+        { part:1, q:"The professor ______ several flaws in the student's argument.", opts:["pointed out","took on","went through","made up"], ans:0, cat:"phrasal-meaning", hint:"'ชี้ให้เห็น' – point + particle; always with 'out'." },
+        { part:1, q:"We cannot ______ the possibility that the results are due to chance.", opts:["rule out","put off","account for","stand by"], ans:0, cat:"phrasal-meaning", hint:"'ตัดทิ้ง' – eliminate, exclude." },
+        { part:1, q:"Her success can be ______ a combination of hard work and good mentorship.", opts:["brought about","accounted for","stemmed from","worked out"], ans:1, cat:"phrasal-meaning", hint:"'อธิบายสาเหตุ' – to explain the reason. Note: 'account for' in passive: 'can be accounted for'." },
+        { part:1, q:"The teacher asked the students to ______ the data into different categories.", opts:["break down","turn out","hold back","pick up"], ans:0, cat:"phrasal-meaning", hint:"'จำแนก' – break down means to analyse in detail." },
+        { part:1, q:"It's surprising how quickly children can ______ new languages simply by listening.", opts:["pick up","put forward","set out","go on"], ans:0, cat:"phrasal-meaning", hint:"'เรียนรู้โดยไม่ตั้งใจ' – pick up means to learn informally." },
+        { part:1, q:"The negotiations are still ongoing, but many fear they will ______ without an agreement.", opts:["fall through","bring about","carry out","turn out"], ans:0, cat:"phrasal-meaning", hint:"'ล้มเหลว' – collapse unexpectedly." },
+
+        // PART 2 (Q11‑16)
+        { part:2, q:"They decided to postpone the product launch. => They decided to ______.", opts:["put it off","put off it","put off","put it"], ans:0, cat:"phrasal-grammar", hint:"Pronoun must go between verb and particle for separable phrasal verbs." },
+        { part:2, q:"Which sentence is correct?", opts:["She looked her notes through quickly.","She looked through her notes quickly.","She looked quickly her notes through.","She looked her quickly notes through."], ans:1, cat:"phrasal-grammar", hint:"'look through' is inseparable – you cannot separate verb and particle." },
+        { part:2, q:"Which correctly uses 'rule out' with a pronoun?", opts:["They ruled out it.","They ruled it out.","They ruled it.","They ruled out."], ans:1, cat:"phrasal-grammar", hint:"Pronoun must sit between rule and out." },
+        { part:2, q:"The manager refused to ______ the responsibility.", opts:["take on","take it on","take on it","take up"], ans:1, cat:"phrasal-grammar", hint:"Pronoun goes between: take it on. 'take up' has a different meaning." },
+        { part:2, q:"Which is incorrect?", opts:["She turned down the offer.","She turned the offer down.","She turned it down.","She turned down it."], ans:3, cat:"phrasal-grammar", hint:"Pronoun after particle is a classic mistake." },
+        { part:2, q:"I need to ______ before I give you my final answer.", opts:["think over it","think it over","think over","think it"], ans:1, cat:"phrasal-grammar", hint:"'think over' is separable – pronoun goes in the middle." },
+
+        // PART 3 (Q17‑22)
+        { part:3, q:"The director proposed a new strategy. (put) =>", opts:["put off","put forward","put away","put through"], ans:1, cat:"phrasal-meaning", hint:"'put forward' = propose. Remember: forward = ahead, suggesting an idea." },
+        { part:3, q:"The accident was caused by driver’s carelessness. (brought) =>", opts:["brought about","brought up","brought off","brought in"], ans:0, cat:"phrasal-meaning", hint:"'bring about' = cause. Think of bringing a result about." },
+        { part:3, q:"We need to investigate this matter further. (look) =>", opts:["look into","look after","look up","look for"], ans:0, cat:"phrasal-meaning", hint:"'look into' = investigate. Imagine looking deep into a case." },
+        { part:3, q:"The study confirmed the earlier findings. (bore) =>", opts:["bore out","bore up","bore down","bore off"], ans:0, cat:"phrasal-meaning", hint:"'bear out' → past tense 'bore out' = confirmed." },
+        { part:3, q:"They postponed the conference because of the strike. (put) =>", opts:["put off","put on","put forward","put away"], ans:0, cat:"phrasal-meaning", hint:"'put off' = postpone. 'Off' suggests pushing something away in time." },
+        { part:3, q:"It turned out that the rumour was true. (proved) =>", opts:["proved to be true","proved out true","proved it true","proved off true"], ans:0, cat:"phrasal-meaning", hint:"'turn out' = prove to be. So 'proved to be true'." },
+
+        // PART 4 (Q23‑32) – use passage above
+        { part:4, q:"The word “so‑called” in the passage suggests the author is ______ about the programmes.", opts:["enthusiastic","sceptical","indifferent","confused"], ans:1, cat:"inference", hint:"'So‑called' often implies doubt about the label. Think tone." },
+        { part:4, q:"The phrasal verb “boiled down to” indicates that the fluency gains were:", opts:["impressive","essentially just memorised chunks","gradually acquired","misunderstood"], ans:1, cat:"inference", hint:"'Boil down to' means reduce to the essential, often disappointing part." },
+        { part:4, q:"According to the passage, what percentage of partnerships failed?", opts:["40%","60%","80%","Not stated"], ans:1, cat:"comprehension", hint:"Find the exact number in the text." },
+        { part:4, q:"“stands by her claim” implies the researcher:", opts:["is physically standing","maintains her claim despite opposition","doubts her claim","abandons her claim"], ans:1, cat:"phrasal-meaning", hint:"'Stand by' = support firmly. Not physical." },
+        { part:4, q:"The final sentence suggests that the fast‑track model:", opts:["should be expanded","requires immediate reassessment","is a complete failure","is popular"], ans:1, cat:"inference", hint:"'should not put off a review' means don't delay examining it." },
+        { part:4, q:"“accounting for” in the context of closures means:", opts:["counting money","explaining the reason for","making up","ignoring"], ans:1, cat:"phrasal-meaning", hint:"'Account for' = explain. Not counting banknotes." },
+        { part:4, q:"An option stating “All fast‑track programmes are ineffective” would be which distractor type?", opts:["Too extreme","Opposite","Not mentioned","Distorted meaning"], ans:0, cat:"distractor", hint:"The passage criticises but doesn't say 'all'. 'All' makes it too extreme." },
+        { part:4, q:"According to IDEA, after detecting evidence, you should:", opts:["Identify question type","Examine each option","Answer immediately","Skip the question"], ans:1, cat:"strategy", hint:"IDEA: Identify → Detect → Examine → Answer." },
+        { part:4, q:"The overall tone of the passage is:", opts:["neutral","enthusiastically supportive","cautiously critical","aggressively dismissive"], ans:2, cat:"inference", hint:"Words like 'so‑called', 'boiled down to' show careful criticism." },
+        { part:4, q:"“rule out deep learning” suggests the programmes:", opts:["promote deep learning","prevent deep learning","occasionally allow deep learning","have no effect"], ans:1, cat:"phrasal-meaning", hint:"'Rule out' = exclude. So they exclude deep learning." },
+
+        // PART 5 (Q33‑40)
+        { part:5, q:"“The policy completely solved the problem” (when the text says “helped mitigate”) is:", opts:["Not mentioned","Opposite","Too extreme","Scope shift"], ans:2, cat:"distractor", hint:"'Completely' is absolute language – too extreme." },
+        { part:5, q:"Text: “increased steadily.” Which option is a distorted meaning distractor?", opts:["increased","decreased","remained unchanged","increased dramatically"], ans:3, cat:"distractor", hint:"'Dramatically' twists 'steadily' into something much more intense." },
+        { part:5, q:"The 'E' in IDEA stands for:", opts:["Eliminate","Examine","Evaluate","Edit"], ans:1, cat:"strategy", hint:"Recall the protocol: Identify, Detect, Examine, Answer." },
+        { part:5, q:"Which is NOT a distractor type in the study note?", opts:["Too extreme","Scope shift","True but not the answer","Grammatically incorrect"], ans:3, cat:"strategy", hint:"The note lists six types; 'grammatically incorrect' isn't among them." },
+        { part:5, q:"An option sounds true from your experience but has no text evidence. You should:", opts:["Choose it","Eliminate as not mentioned","Assume it's implied","Re‑read until you find it"], ans:1, cat:"strategy", hint:"Test only cares about text evidence. No evidence = not mentioned." },
+        { part:5, q:"For an inference question, the most reliable source is:", opts:["your own knowledge","exact words of the text","implicit meaning supported by text","the longest option"], ans:2, cat:"strategy", hint:"Inference must be rooted in textual evidence, not guesswork." },
+        { part:5, q:"The test‑day checklist advises using:", opts:["translation into Thai","real‑world knowledge","Inference Ladder and IDEA","speed without analysis"], ans:2, cat:"strategy", hint:"The note's checklist says: use Inference Ladder and IDEA." },
+        { part:5, q:"Red colour‑coding in distractor analysis means the option:", opts:["is definitely correct","is possibly true","contradicts the text","is not mentioned"], ans:2, cat:"strategy", hint:"Green = supported, Yellow = possible but no evidence, Red = contradicts." }
+    ];
+
+    // Build HTML for each part
+    function buildPartHTML(partNum) {
+        let html = '';
+        questions.filter(q => q.part === partNum).forEach((q, idx) => {
+            const globalIdx = questions.indexOf(q);
+            html += `
+                <div class="question-block" data-qindex="${globalIdx}">
+                    <div class="q-text">${globalIdx+1}. ${q.q}</div>
+                    <div class="options">
+                        ${q.opts.map((opt, optIdx) => `
+                            <label><input type="radio" name="q${globalIdx}" value="${optIdx}"> ${String.fromCharCode(65+optIdx)}. ${opt}</label>
+                        `).join('')}
+                    </div>
+                    <button type="button" class="hint-btn" data-hint="${globalIdx}">💡 Hint</button>
+                    <div class="hint-text" id="hint-${globalIdx}">${q.hint}</div>
+                </div>`;
+        });
+        return html;
+    }
+
+    // Inject parts into the correct containers
+    document.getElementById('questions-container').innerHTML = buildPartHTML(1);
+
+    // For parts 2-5, we need to insert after the respective headings
+    const headings = document.querySelectorAll('.part-heading');
+    // headings[0] = Part 1 (already handled)
+    // headings[1] = Part 2
+    headings[1].insertAdjacentHTML('afterend', buildPartHTML(2));
+    // headings[2] = Part 3
+    headings[2].insertAdjacentHTML('afterend', buildPartHTML(3));
+    // headings[3] = Part 4
+    headings[3].insertAdjacentHTML('afterend', buildPartHTML(4));
+    // headings[4] = Part 5
+    headings[4].insertAdjacentHTML('afterend', buildPartHTML(5));
+
+    // Hint toggles
+    document.querySelectorAll('.hint-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const idx = e.target.dataset.hint;
+            const hintDiv = document.getElementById(`hint-${idx}`);
+            hintDiv.style.display = hintDiv.style.display === 'block' ? 'none' : 'block';
+        });
+    });
+
+    // Timer
+    let timeLeft = 25 * 60;
+    const timerEl = document.getElementById('timer');
+    function updateTimer() {
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        timerEl.textContent = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            submitQuiz();
+        }
+    }
+    let timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+    }, 1000);
+    updateTimer();
+
+    // Submit
+    function submitQuiz() {
+        clearInterval(timerInterval);
+        const reportArea = document.getElementById('report-area');
+        reportArea.style.display = 'block';
+        const reportContent = document.getElementById('report-content');
+        let score = 0;
+        const userAnswers = [];
+        questions.forEach((q, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const userVal = selected ? parseInt(selected.value) : -1;
+            const correct = userVal === q.ans;
+            if (correct) score++;
+            userAnswers.push({ ...q, user: userVal, correct });
+        });
+        const total = questions.length;
+        const percent = Math.round((score / total) * 100);
+
+        // Category analysis
+        const categories = {};
+        questions.forEach((q, idx) => {
+            const cat = q.cat;
+            if (!categories[cat]) categories[cat] = { total:0, correct:0 };
+            categories[cat].total++;
+            if (userAnswers[idx].correct) categories[cat].correct++;
+        });
+        let catHtml = '<h3>Strengths & Weaknesses by Skill Area</h3><table style="width:100%; border-collapse:collapse;"><tr><th>Skill Area</th><th>Correct</th><th>Total</th><th>%</th></tr>';
+        for (let [cat, data] of Object.entries(categories)) {
+            const p = Math.round((data.correct / data.total) * 100);
+            catHtml += `<tr><td>${cat}</td><td>${data.correct}</td><td>${data.total}</td><td>${p}%</td></tr>`;
+        }
+        catHtml += '</table>';
+
+        // Bar chart
+        let barChartHtml = '<div class="bar-chart">';
+        for (let [cat, data] of Object.entries(categories)) {
+            const p = Math.round((data.correct / data.total) * 100);
+            const height = Math.max(20, p * 2);
+            barChartHtml += `<div style="display:flex; flex-direction:column; align-items:center;">
+                <div class="bar" style="height:${height}px; background:#1a2a3a;">${p}%</div>
+                <span style="font-size:0.8rem;">${cat}</span>
+            </div>`;
+        }
+        barChartHtml += '</div>';
+
+        reportContent.innerHTML = `
+            <div class="score-circle">${percent}%</div>
+            <p style="text-align:center; font-size:1.4rem;"><strong>${score}/${total} correct</strong></p>
+            ${catHtml}
+            ${barChartHtml}
+            <h3>Item‑wise Analysis</h3>
+            <table class="report-table"><tr><th>#</th><th>Question</th><th>Your Answer</th><th>Correct</th><th>Feedback</th></tr>
+            ${userAnswers.map((ua, i) => `
+                <tr class="${ua.correct ? 'correct-row' : 'incorrect-row'}">
+                    <td>${i+1}</td>
+                    <td>${ua.q}</td>
+                    <td>${ua.user >= 0 ? ua.opts[ua.user] : 'No answer'}</td>
+                    <td>${ua.opts[ua.ans]}</td>
+                    <td>${ua.correct ? 'Correct' : 'Need Review: ' + ua.hint}</td>
+                </tr>
+            `).join('')}
+            </table>
+        `;
+        document.getElementById('quiz-form').style.display = 'none';
+        reportArea.scrollIntoView({ behavior: 'smooth' });
+        window.reportData = { score, total, percent, userAnswers, categories };
+    }
+
+    document.getElementById('submit-quiz').addEventListener('click', submitQuiz);
+
+    // Download Word report
+    document.getElementById('download-report').addEventListener('click', () => {
+        if (!window.reportData) return;
+        const { score, total, percent, userAnswers, categories } = window.reportData;
+        let wordHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset="utf-8"><title>C1 Phrasal Verb Quiz Report</title>
+        <style>body{font-family:'Times New Roman',serif; margin:30px;} h1{color:#1a2a3a;} table{border-collapse:collapse; width:100%;} th,td{border:1px solid #333;padding:8px;} .correct{background:#d4edda;} .wrong{background:#f8d7da;}</style></head>
+        <body>
+        <h1>📊 C1 Advanced · Quiz Report</h1>
+        <p><strong>Score:</strong> ${score}/${total} (${percent}%)</p>
+        <h2>Skill Area Breakdown</h2>
+        <table><tr><th>Area</th><th>Correct</th><th>Total</th><th>%</th></tr>`;
+        for (let [cat, data] of Object.entries(categories)) {
+            wordHtml += `<tr><td>${cat}</td><td>${data.correct}</td><td>${data.total}</td><td>${Math.round((data.correct/data.total)*100)}%</td></tr>`;
+        }
+        wordHtml += `</table>
+        <h2>Question Details</h2>
+        <table><tr><th>#</th><th>Question</th><th>Your Answer</th><th>Correct</th><th>Feedback</th></tr>`;
+        userAnswers.forEach((ua, i) => {
+            const rowClass = ua.correct ? 'correct' : 'wrong';
+            wordHtml += `<tr class="${rowClass}"><td>${i+1}</td><td>${ua.q}</td><td>${ua.user>=0 ? ua.opts[ua.user] : 'No answer'}</td><td>${ua.opts[ua.ans]}</td><td>${ua.correct ? 'Correct' : 'Need Review'}</td></tr>`;
+        });
+        wordHtml += `</table>
+        <p><strong>Strengths:</strong> ${Object.entries(categories).filter(([k,v])=> (v.correct/v.total)>=0.7).map(([k])=>k).join(', ') || 'none'}</p>
+        <p><strong>Areas for Improvement:</strong> ${Object.entries(categories).filter(([k,v])=> (v.correct/v.total)<0.7).map(([k])=>k).join(', ') || 'none'}</p>
+        </body></html>`;
+        const blob = new Blob([wordHtml], { type: 'application/msword' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'C1_Quiz_Report.doc';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    });
+</script>
+</body>
+</html>
